@@ -58,6 +58,10 @@
   --radius-xl: 16px;
   --radius-2xl: 20px;
 
+  --shadow-card-hover:
+    0 7px 10px 0 color-mix(in srgb, var(--color-ink) 10%, transparent),
+    0 5px 5px 3px color-mix(in srgb, var(--color-ink) 5%, transparent);
+
   /* Fast start, then crawls; the delay keeps quick navigations from flashing it. */
   --animate-progress: progress 8s cubic-bezier(0.1, 0.7, 0.3, 1) 150ms both;
 

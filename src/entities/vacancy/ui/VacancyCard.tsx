@@ -24,7 +24,7 @@ export function VacancyCard({ vacancy, favoriteSlot }: VacancyCardProps) {
   const salary = formatSalary(vacancy.salary)
 
   return (
-    <article className="relative grid grid-cols-[auto_1fr_auto] gap-3 rounded-2xl border border-line bg-surface py-4 pr-3 pl-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-brand md:gap-x-4 md:gap-y-2 md:rounded-xl md:py-5 md:pr-4 md:pl-6">
+    <article className="relative grid grid-cols-[auto_1fr_auto] gap-3 rounded-2xl border border-line bg-surface py-4 pr-3 pl-4 transition-shadow has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-brand has-[a:hover]:shadow-card-hover md:gap-x-4 md:gap-y-2 md:rounded-xl md:py-5 md:pr-4 md:pl-6">
       <div className="md:row-span-3">
         <CompanyLogo name={company.name} logo={company.logo} variant="card" dimmed={isClosed} />
       </div>
@@ -39,7 +39,7 @@ export function VacancyCard({ vacancy, favoriteSlot }: VacancyCardProps) {
           >
             <Link
               href={routes.vacancy(id)}
-              className="outline-none after:absolute after:inset-0 after:rounded-[inherit] hover:underline"
+              className="outline-none after:absolute after:inset-0 after:rounded-[inherit]"
             >
               {title}
             </Link>
