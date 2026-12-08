@@ -3,14 +3,8 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import clsx from 'clsx'
 import { useQueryStates } from 'nuqs'
-import { useEffect } from 'react'
 
-import {
-  rememberListSearch,
-  VacancyCard,
-  vacancyListParams,
-  vacancyQueries,
-} from '@/entities/vacancy'
+import { VacancyCard, vacancyListParams, vacancyQueries } from '@/entities/vacancy'
 import { FavoriteButton } from '@/features/toggle-favorite'
 import { VacancyFilters } from '@/features/vacancy-filters'
 import { routes } from '@/shared/config'
@@ -29,8 +23,6 @@ export function VacancyList() {
     ...vacancyQueries.list(params),
     placeholderData: keepPreviousData,
   })
-
-  useEffect(() => rememberListSearch(params), [params])
 
   return (
     <div className="flex flex-col gap-6">

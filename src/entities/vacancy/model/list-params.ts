@@ -1,10 +1,4 @@
-import {
-  createLoader,
-  createParser,
-  createSerializer,
-  parseAsString,
-  type inferParserType,
-} from 'nuqs/server'
+import { createLoader, createParser, parseAsString, type inferParserType } from 'nuqs/server'
 
 const parseAsIntFrom = (min: number) =>
   createParser({
@@ -32,4 +26,3 @@ export const vacancyListParams = {
 export type VacancyListParams = inferParserType<typeof vacancyListParams>
 
 export const loadVacancyListParams = createLoader(vacancyListParams)
-export const serializeVacancyListParams = createSerializer(vacancyListParams)

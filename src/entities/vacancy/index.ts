@@ -3,7 +3,6 @@ export { vacancyQueries } from './api/vacancy-queries'
 export { formatFullDate } from './lib/format-date'
 export { formatLocation } from './lib/format-location'
 export { formatSalary } from './lib/format-salary'
-export { rememberListSearch, useListHref } from './model/last-list-search'
 export {
   loadVacancyListParams,
   vacancyListParams,
