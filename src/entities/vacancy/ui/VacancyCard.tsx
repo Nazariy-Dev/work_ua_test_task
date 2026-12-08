@@ -1,9 +1,9 @@
 import clsx from 'clsx'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import { routes } from '@/shared/config'
 import { Icon } from '@/shared/ui/icon'
+import { Link } from '@/shared/ui/link'
 import { Tag } from '@/shared/ui/tag'
 
 import { formatRelativeDate } from '../lib/format-date'
@@ -49,7 +49,7 @@ export function VacancyCard({ vacancy, favoriteSlot }: VacancyCardProps) {
         <p className="text-sm text-muted">{company.name}</p>
       </div>
 
-      <div className="relative z-10">{favoriteSlot}</div>
+      <div className="relative z-10 justify-self-end">{favoriteSlot}</div>
 
       <VacancyBadges
         isHot={isHot}

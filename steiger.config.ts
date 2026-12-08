@@ -13,4 +13,8 @@ export default defineConfig([
     files: ['./src/_app/**'],
     rules: { 'fsd/segments-by-purpose': 'off' },
   },
+  {
+    // The slice layout in CLAUDE.md is deliberate; several slices have a single consumer for now.
+    rules: { 'fsd/insignificant-slice': 'off' },
+  },
 ])

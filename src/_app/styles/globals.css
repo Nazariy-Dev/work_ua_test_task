@@ -57,6 +57,18 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-2xl: 20px;
+
+  /* Fast start, then crawls; the delay keeps quick navigations from flashing it. */
+  --animate-progress: progress 8s cubic-bezier(0.1, 0.7, 0.3, 1) 150ms both;
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(0.9);
+    }
+  }
 }
 
 @theme inline {
