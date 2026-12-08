@@ -1,5 +1,70 @@
 @import 'tailwindcss';
 
-/* Design tokens from Figma are added here. */
 @theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-page: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #1f2c47;
+  --color-muted: #6b7280;
+  --color-subtle: #6e7283;
+  --color-brand: #0074ad;
+  --color-line: #adb8cc;
+  --color-divider: #e5e7eb;
+  --color-accent: #d81b60;
+  --color-accent-soft: #fde7ef;
+  --color-hot: #b03000;
+  --color-hot-soft: #ffe8e0;
+  --color-closed: #4b5563;
+  --color-logo-1: #0074ad;
+  --color-logo-2: #2e7d32;
+  --color-logo-3: #7b1fa2;
+  --color-logo-4: #ad1457;
+  --color-logo-5: #c2410c;
+  --color-logo-6: #00796b;
+
+  --text-h1: 28px;
+  --text-h1--line-height: 34px;
+  --text-h2: 22px;
+  --text-h2--line-height: 28px;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-h4: 18px;
+  --text-h4--line-height: 26px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body-relaxed: 16px;
+  --text-body-relaxed--line-height: 26px;
+  --text-body-tight: 16px;
+  --text-body-tight--line-height: 22px;
+  --text-label: 15px;
+  --text-label--line-height: 24px;
+  --text-value: 15px;
+  --text-value--line-height: 22px;
+  --text-sm: 14px;
+  --text-sm--line-height: 22px;
+  --text-caption: 13px;
+  --text-caption--line-height: 18px;
+  --text-badge: 13px;
+  --text-badge--line-height: 16px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink;
+  }
 }

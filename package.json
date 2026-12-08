@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "icons": "fantasticon && prettier --write src/shared/ui/icon/font"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",

@@ -1,0 +1,26 @@
+{
+  "name": "icons",
+  "inputDir": "./src/shared/ui/icon/svg",
+  "outputDir": "./src/shared/ui/icon/font",
+  "fontTypes": ["woff2"],
+  "assetTypes": ["css", "ts"],
+  "prefix": "icon",
+  "selector": ".icon",
+  "normalize": true,
+  "fontHeight": 1000,
+  "formatOptions": {
+    "ts": {
+      "types": ["literalId"],
+      "singleQuotes": true
+    }
+  },
+  "codepoints": {
+    "arrow-left": 61697,
+    "arrow-right": 61698,
+    "chevron-down": 61699,
+    "heart": 61700,
+    "heart-filled": 61701,
+    "map-pin": 61702,
+    "search": 61703
+  }
+}
