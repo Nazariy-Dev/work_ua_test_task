@@ -1,3 +1,5 @@
+import clsx from 'clsx'
+
 import './font/icons.css'
 import type { IconsId } from './font/icons'
 
@@ -11,9 +13,7 @@ export function Icon({ name, size = 24, className }: IconProps) {
   return (
     <span
       aria-hidden
-      className={['icon', `icon-${name}`, 'inline-block shrink-0 leading-none', className]
-        .filter(Boolean)
-        .join(' ')}
+      className={clsx('icon', `icon-${name}`, 'inline-block shrink-0 leading-none', className)}
       style={{ fontSize: size }}
     />
   )

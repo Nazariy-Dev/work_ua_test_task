@@ -26,7 +26,8 @@ The original brief (Ukrainian) is in `README.md` and the API docs in `API.md`.
 ## Stack
 
 - Next.js (App Router) + TypeScript, bun as package manager.
-- Tailwind CSS v4: design tokens live in `@theme` in `src/_app/styles/globals.css`.
+- Tailwind CSS v4: design tokens live in `@theme` in `src/_app/styles/globals.css`. Compose conditional
+  classes with `clsx`.
 - TanStack Query v5 for client fetching and mutations; server components prefetch and pass state
   through `HydrationBoundary`.
 - nuqs for all URL search-param state (`q`, `city`, `salaryFrom`, `remote`, `page`). Parsers are defined
