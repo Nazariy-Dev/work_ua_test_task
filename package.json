@@ -15,8 +15,10 @@
     "icons": "fantasticon && prettier --write src/shared/ui/icon/font"
   },
   "dependencies": {
+    "@date-fns/tz": "^1.5.0",
     "@tanstack/react-query": "^5.108.7",
     "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
     "next": "16.5.1",
     "nuqs": "^2.10.3",
     "react": "19.3.1",
