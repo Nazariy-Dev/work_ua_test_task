@@ -1,0 +1,6 @@
+bun.lock
+.next
+.claude
+.design-cache
+API.md
+README.md

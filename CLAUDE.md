@@ -4,12 +4,14 @@ Test task: a vacancy search web app built to a Figma design, at production quali
 The original brief (Ukrainian) is in `README.md` and the API docs in `API.md`.
 
 ### Requirements
+
 1. Vacancy list with search, filters and pagination.
 2. Clicking a vacancy opens its details page.
 3. A vacancy can be saved (heart) from both the list and the details page; state is persisted through the API.
 4. Deliverables: repo link, deployed version (Vercel), README with how to run and what was deliberately not done and why.
 
 ### API
+
 - Base URL comes from `NEXT_PUBLIC_BASE_URL` in `.env.local` (see `.env.example`). It is a personal
   token-bearing URL: never commit it or paste it anywhere outside `.env.local` / the Vercel env.
 - CORS is open, no auth headers. JSON, UTF-8.
@@ -18,8 +20,8 @@ The original brief (Ukrainian) is in `README.md` and the API docs in `API.md`.
 - `GET /vacancies/:id` → `Vacancy`.
 - `GET /cities` → `City[]`.
 - `POST /favorites/:id` / `DELETE /favorites/:id` → `204`, both idempotent. Result surfaces as `Vacancy.isFavorite`.
-- `Vacancy` fields: `id, title, company{name, logo|null}, city|null, salary{from?, to?}|null, remote, tags[],
-  description` (plain text, paragraphs split by `\n`), `publishedAt` (ISO), `isHot, isClosed, isFavorite`.
+- `Vacancy` fields: `id`, `title`, `company{name, logo|null}`, `city|null`, `salary{from?, to?}|null`, `remote`,
+  `tags[]`, `description` (plain text, paragraphs split by `\n`), `publishedAt` (ISO), `isHot`, `isClosed`, `isFavorite`.
 
 ## Stack
 
@@ -73,63 +75,78 @@ bun install          # install dependencies
 bun dev              # dev server
 bun run build        # production build
 bun start            # serve production build
-bun run lint         # eslint + steiger
+bun run lint         # eslint + steiger + prettier --check
+bun run format       # prettier --write
 bun run test         # vitest
 bun run icons        # regenerate the icon font from src/shared/ui/icon/svg
 bunx tsc --noEmit    # type check
 ```
 
 ## Rules for Agent
+
 ### Rule 1 — Think Before Coding
+
 State assumptions explicitly. Ask rather than guess.
 Push back when a simpler approach exists. Stop when confused.
 
 ### Rule 2 — Simplicity First
+
 Minimum code that solves the problem. Nothing speculative.
 No abstractions for single-use code.
 
 ### Rule 3 — Surgical Changes
+
 Touch only what you must. Don't improve adjacent code.
 Match existing style. Don't refactor what isn't broken.
 
 ### Rule 4 — Goal-Driven Execution
+
 Define success criteria. Loop until verified.
 Strong success criteria let Claude loop independently.
 
 ### Rule 5 — Surface conflicts, don't average them
+
 If two patterns contradict, pick one (more recent / more tested).
 Explain why. Flag the other for cleanup.
 Don't blend conflicting patterns.
 
 ### Rule 6 — Read before you write
+
 Before adding code, read exports, immediate callers, shared utilities.
 If unsure why existing code is structured a certain way, ask.
 
 ### Rule 7 — Tests verify intent, not just behavior
+
 Tests must encode WHY behavior matters, not just WHAT it does.
 A test that can't fail when business logic changes is wrong.
 
 ### Rule 8 — Checkpoint after every significant step
+
 Summarize what was done, what's verified, what's left.
 Don't continue from a state you can't describe back.
 If you lose track, stop and restate.
 
 ### Rule 9 — Match the codebase's conventions, even if you disagree
+
 Conformance > taste inside the codebase.
 If you think a convention is harmful, surface it. Don't fork it silently.
 
 ### Rule 10 — Fail loud
+
 "Completed" is wrong if anything was skipped silently.
 "Tests pass" is wrong if any were skipped.
 Default to surfacing uncertainty, not hiding it.
 
 ### Rule 11 — Verify after every change
+
 Before claiming work is done, run:
+
 ```bash
 bunx tsc --noEmit
-bun run lint        # eslint + steiger (FSD linter)
+bun run lint        # eslint + steiger (FSD linter) + prettier --check
 bun run test
 ```
+
 Any tsc error blocks the claim — fix it.
 If lint reports issues, run `bun run lint --fix` to auto-fix. Whatever
 remains on lines you touched (including warnings) must be fixed manually
@@ -137,6 +154,7 @@ before claiming done. Pre-existing warnings on lines you did not change
 are out of scope per Rule 3 — note them, don't fix them.
 
 ### Rule 12 — Conventional commits
+
 Commit subjects follow Conventional Commits: `<type>(optional scope): <summary>`,
 e.g. `feat(catalogue): render boxes as 3D models`, `fix: correct lid hinge pivot`.
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
@@ -144,8 +162,8 @@ Summary is lowercase, imperative, no trailing period.
 
 ## Code Style Rules
 
-Comments are sparse, one-liner by default, and explain *why* — never *what*.
-Well-named identifiers carry the *what*. Reach for prose only when the
+Comments are sparse, one-liner by default, and explain _why_ — never _what_.
+Well-named identifiers carry the _what_. Reach for prose only when the
 reason is non-obvious from the code itself.
 
 ### Rules
@@ -153,7 +171,7 @@ reason is non-obvious from the code itself.
 1. **JSDoc on functions, classes, and non-obvious type members.** One-line
    summary covering what goes in and what comes out. Also use JSDoc on
    exported interface fields, optional options, and callbacks where the
-   *when* / *contract* isn't obvious from the type — document when a
+   _when_ / _contract_ isn't obvious from the type — document when a
    callback fires, what invariant a flag protects, or what a default
    covers. Skip JSDoc on trivial getters, one-line wrappers, and fields
    whose name already says it. Add `@param` / `@returns` only when the
