@@ -19,6 +19,5 @@ next-env.d.ts
 *.log
 .vercel
 
-# temporarily excluded from the initial commit
-CLAUDE.md
-.claude/
+.claude/*
+!.claude/skills/
