@@ -10,9 +10,9 @@ export function BackLink() {
   return (
     <Link
       href={href}
-      className="flex w-fit items-center gap-1.5 text-label font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+      className="flex w-fit items-center gap-1.5 text-label font-semibold text-brand transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
     >
-      <Icon name="arrow-left" size={20} />
+      <Icon name="arrow-left" size={20} className="text-ink" />
       До списку вакансій
     </Link>
   )
