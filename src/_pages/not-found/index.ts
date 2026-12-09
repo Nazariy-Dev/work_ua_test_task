@@ -1,1 +1,1 @@
-export { NotFoundPage } from './ui/NotFoundPage'
+export { metadata, NotFoundPage } from './ui/NotFoundPage'

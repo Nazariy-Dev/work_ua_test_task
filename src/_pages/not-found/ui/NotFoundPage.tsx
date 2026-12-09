@@ -1,5 +1,11 @@
+import type { Metadata } from 'next'
+
 import { routes } from '@/shared/config'
 import { Link } from '@/shared/ui/link'
+
+export const metadata: Metadata = {
+  title: 'Сторінку не знайдено',
+}
 
 export function NotFoundPage() {
   return (
