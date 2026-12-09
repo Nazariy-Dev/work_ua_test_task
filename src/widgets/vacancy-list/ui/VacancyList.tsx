@@ -50,7 +50,12 @@ export function VacancyList() {
               <VacancyCard
                 vacancy={vacancy}
                 favoriteSlot={
-                  <FavoriteButton vacancyId={vacancy.id} isFavorite={vacancy.isFavorite} />
+                  // Placeholder items are a frozen copy that optimistic cache patches don't reach.
+                  <FavoriteButton
+                    vacancyId={vacancy.id}
+                    isFavorite={vacancy.isFavorite}
+                    disabled={isPlaceholderData}
+                  />
                 }
               />
             </li>
