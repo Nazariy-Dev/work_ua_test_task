@@ -8,17 +8,23 @@ import { useToggleFavorite } from '../model/toggle-favorite'
 
 type FavoriteButtonProps = {
   vacancyId: number
+  vacancyTitle: string
   isFavorite: boolean
   disabled?: boolean
 }
 
-export function FavoriteButton({ vacancyId, isFavorite, disabled }: FavoriteButtonProps) {
+export function FavoriteButton({
+  vacancyId,
+  vacancyTitle,
+  isFavorite,
+  disabled,
+}: FavoriteButtonProps) {
   const { mutate } = useToggleFavorite(vacancyId)
 
   return (
     <button
       type="button"
-      aria-label="Зберегти вакансію"
+      aria-label={`Зберегти вакансію ${vacancyTitle}`}
       aria-pressed={isFavorite}
       disabled={disabled}
       onClick={() => mutate(!isFavorite)}

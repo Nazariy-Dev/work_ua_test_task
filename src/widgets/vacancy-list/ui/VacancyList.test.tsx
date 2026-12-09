@@ -75,7 +75,7 @@ describe('VacancyList', () => {
   // optimistic updates, so a click there would look lost.
   it('disables saving on the previous page while the next one loads', async () => {
     setup('', 1, { items: [vacancy], total: 20, page: 1, pages: 2 })
-    const heart = screen.getByRole('button', { name: 'Зберегти вакансію' })
+    const heart = screen.getByRole('button', { name: 'Зберегти вакансію Frontend' })
     expect(heart).toBeEnabled()
 
     fireEvent.click(screen.getByRole('button', { name: '2' }))

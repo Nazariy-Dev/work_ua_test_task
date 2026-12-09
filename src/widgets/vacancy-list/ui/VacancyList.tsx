@@ -53,6 +53,7 @@ export function VacancyList() {
                   // Placeholder items are a frozen copy that optimistic cache patches don't reach.
                   <FavoriteButton
                     vacancyId={vacancy.id}
+                    vacancyTitle={vacancy.title}
                     isFavorite={vacancy.isFavorite}
                     disabled={isPlaceholderData}
                   />
