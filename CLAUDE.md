@@ -1,7 +1,7 @@
 ## Project
 
 Test task: a vacancy search web app built to a Figma design, at production quality.
-The original brief (Ukrainian) is in `README.md` and the API docs in `API.md`.
+The original brief (Ukrainian) is in `docs/TASK.md` and the API docs in `API.md`.
 
 ### Requirements
 
