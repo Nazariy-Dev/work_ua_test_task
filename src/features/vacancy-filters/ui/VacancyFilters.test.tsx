@@ -46,4 +46,11 @@ describe('VacancyFilters', () => {
 
     await vi.waitFor(() => expect(lastUrl()).toBe('?salaryFrom=20000&city=1'))
   })
+
+  it('drops a city that is not in the list instead of filtering by it invisibly', async () => {
+    const { lastUrl } = setup('?q=react&city=999&page=2')
+
+    await vi.waitFor(() => expect(lastUrl()).toBe('?q=react'))
+    expect(screen.getByLabelText('Місто')).toHaveValue('')
+  })
 })

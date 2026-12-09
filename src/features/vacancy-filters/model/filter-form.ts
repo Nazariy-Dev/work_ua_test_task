@@ -1,6 +1,8 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { useQueryStates } from 'nuqs'
 
+import { cityQueries } from '@/entities/city'
 import { vacancyListParams, type VacancyListParams } from '@/entities/vacancy'
 
 type Filters = Omit<VacancyListParams, 'page'>
@@ -20,6 +22,14 @@ export function useFilterForm() {
   const [params, setParams] = useQueryStates(vacancyListParams, { history: 'push' })
   const [q, setQ] = useDraft(params.q)
   const [salaryFrom, setSalaryFrom] = useDraft(params.salaryFrom?.toString() ?? '')
+  const { data: cities } = useQuery(cityQueries.list())
+
+  // An id missing from the list would filter results while the select shows "all cities".
+  const isUnknownCity =
+    cities !== undefined && params.city !== null && !cities.some(({ id }) => id === params.city)
+  useEffect(() => {
+    if (isUnknownCity) setParams({ city: null, page: null }, { history: 'replace' })
+  }, [isUnknownCity, setParams])
 
   // Text drafts are applied together with any other change, so nothing typed is silently dropped.
   const apply = (patch: Partial<Filters> = {}) =>
@@ -31,6 +41,7 @@ export function useFilterForm() {
     })
 
   return {
+    cities: cities ?? [],
     q,
     setQ,
     salaryFrom,

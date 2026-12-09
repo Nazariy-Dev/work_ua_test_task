@@ -1,9 +1,7 @@
 'use client'
 
-import { useQuery } from '@tanstack/react-query'
 import clsx from 'clsx'
 
-import { cityQueries } from '@/entities/city'
 import { Icon } from '@/shared/ui/icon'
 
 import { useFilterForm } from '../model/filter-form'
@@ -13,7 +11,6 @@ const control =
 
 export function VacancyFilters() {
   const form = useFilterForm()
-  const { data: cities = [] } = useQuery(cityQueries.list())
 
   return (
     <form
@@ -41,7 +38,7 @@ export function VacancyFilters() {
           className="absolute inset-0 cursor-pointer appearance-none rounded-md bg-transparent px-3 outline-none"
         >
           <option value="">Усі міста</option>
-          {cities.map((city) => (
+          {form.cities.map((city) => (
             <option key={city.id} value={city.id}>
               {city.name}
             </option>
